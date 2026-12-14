@@ -23,6 +23,8 @@ When something happens, like a payment going through, services such as Paystack,
 
 Webhook URLs and the messages they catch are **deleted automatically after 24 hours**. URLs are 12 random characters, so they cannot be guessed, and there is no list of them anywhere. Your secrets never leave the browser.
 
+The site uses Vercel Web Analytics to count page views. It sets no cookies, and the page strips your webhook URL's id from the address before anything is counted.
+
 To keep the service free and hard to abuse:
 
 | Limit | Value |
