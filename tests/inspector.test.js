@@ -89,6 +89,8 @@ await test('webhook URLs keep their path and query, without the rewrite paramete
   eq(splitHookUrl('https://x.app/api/hook?__bin=abc&__path=paystack/events&ref=7'), { bin: 'abc', path: '/paystack/events', query: '?ref=7' });
   eq(splitHookUrl('https://x.app/api/hook?__bin=abc'), { bin: 'abc', path: '/', query: '' });
   eq(splitHookUrl('https://x.app/h/abc/deep/path?x=1'), { bin: 'abc', path: '/deep/path', query: '?x=1' });
+  // Vercel also copies the route's placeholders into the query: they must not show up as if the sender sent them.
+  eq(splitHookUrl('https://x.app/api/hook?src=live&__bin=abc&__path=a%2Fb&__bin=abc&__path=a%2Fb'), { bin: 'abc', path: '/a/b', query: '?src=live' });
 });
 
 // ---------------------------------------------------------------- records

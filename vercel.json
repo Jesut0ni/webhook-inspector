@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/h/:bin", "destination": "/api/hook?__bin=:bin" },
-    { "source": "/h/:bin/:path*", "destination": "/api/hook?__bin=:bin&__path=:path*" }
+    { "source": "/h/:__bin", "destination": "/api/hook?__bin=:__bin" },
+    { "source": "/h/:__bin/:__path*", "destination": "/api/hook?__bin=:__bin&__path=:__path*" }
   ],
   "headers": [
     {
