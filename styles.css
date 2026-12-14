@@ -111,7 +111,8 @@ input[type=password]:focus, select:focus { outline: none; border-color: var(--in
 
 /* ---------- one narrow column ---------- */
 
-main, .top, footer { max-width: 820px; margin-left: auto; margin-right: auto; }
+main, .top { max-width: 820px; margin-left: auto; margin-right: auto; }
+@media (min-width: 1100px) { footer p { white-space: nowrap; } } /* one line wherever it fits */
 .intro { margin: 0 0 6px; color: var(--ink-2); font-size: 15px; text-wrap: pretty; }
 .intro + #bin { margin-top: 18px; }
 
