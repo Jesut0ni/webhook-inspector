@@ -93,6 +93,7 @@ export const PROVIDERS = [
     id: 'flutterwave',
     name: 'Flutterwave',
     header: 'verif-hash',
+    sendsSecret: true,
     secretHint: 'The secret hash you set under Settings → Webhooks in your Flutterwave dashboard.',
     async verify(rec, secret) {
       // Flutterwave sends the secret hash itself, not a signature, so compare it directly.
@@ -104,6 +105,7 @@ export const PROVIDERS = [
     id: 'mono',
     name: 'Mono',
     header: 'mono-webhook-secret',
+    sendsSecret: true,
     secretHint: 'The webhook secret shown with your app\'s webhook URL in the Mono dashboard.',
     async verify(rec, secret) {
       // Like Flutterwave's verif-hash, Mono sends the secret itself rather than a signature.

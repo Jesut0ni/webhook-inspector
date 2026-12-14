@@ -170,7 +170,9 @@ function signatureBlock(r) {
   const isSample = r.path === '/sample';
   return h('div', {},
     h('h4', { text: `Is it really from ${provider.name}?` }),
-    h('p', { text: `${provider.name} signs every message so you can check it is genuine and was not changed on the way. Paste your secret to check. This happens in your browser: the secret is not sent anywhere or saved.` }),
+    h('p', { text: provider.sendsSecret
+      ? `${provider.name} includes your webhook secret in every message, so you can check it came from ${provider.name}. Paste your secret to compare. This happens in your browser: the secret is not sent anywhere or saved.`
+      : `${provider.name} signs every message so you can check it is genuine and was not changed on the way. Paste your secret to check. This happens in your browser: the secret is not sent anywhere or saved.` }),
     h('div', { class: 'sig-row' }, input, h('button', { type: 'button', onclick: check, text: 'Check' })),
     h('p', { class: 'hint', text: isSample ? `This is the sample, so its secret is ${SAMPLE_SECRET}. Try it, then try a wrong one.` : provider.secretHint }),
     out);
@@ -182,8 +184,16 @@ function signatureResult(res) {
   if (res.valid) {
     return h('div', { class: 'result success' },
       h('strong', { text: 'Genuine' }),
-      h('span', { text: `This message was signed with your secret and has not been changed. It came from ${res.provider.name}.` }),
+      h('span', { text: res.provider.sendsSecret
+        ? `The secret in this message matches yours, so it came from ${res.provider.name}. Unlike a signature, this does not prove the body was not changed.`
+        : `This message was signed with your secret and has not been changed. It came from ${res.provider.name}.` }),
       res.note ? h('p', { text: res.note }) : null, old);
+  }
+  if (res.provider.sendsSecret) {
+    return h('div', { class: 'result error' },
+      h('strong', { text: 'The secret does not match' }),
+      h('span', { text: `The secret in this message is not the one you pasted. Check you copied the right secret from your ${res.provider.name} dashboard, for the right mode (test or live). If it is right, this message did not come from ${res.provider.name}.` }),
+      res.note ? h('p', { text: res.note }) : null);
   }
   return h('div', { class: 'result error' },
     h('strong', { text: 'The signature does not match' }),
