@@ -1,0 +1,14 @@
+{
+  "name": "webhook-inspector",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Get a URL, point a webhook at it, and see exactly what arrives.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/inspector.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}
