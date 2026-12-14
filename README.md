@@ -6,6 +6,8 @@ Get a URL, point a webhook at it, and see exactly what arrives.
 
 **[Try it live →](https://webhookinspect.vercel.app/)**
 
+![Webhook Inspector: a webhook URL, a button to send a sample, and a Mono webhook that arrived, summarised as "Mono · Webhook test"](docs/screenshot.png)
+
 When something happens, like a payment going through, services such as Paystack, Flutterwave and Mono send a message to your server. That message is a webhook. While you are building, you cannot see what they actually send. Webhook Inspector gives you a URL to paste into their dashboard, and shows every message that arrives.
 
 ## What it does
