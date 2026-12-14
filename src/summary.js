@@ -121,6 +121,9 @@ function shopify(rec, j) {
 
 // Returns { source, title, facts[], tone }.
 export function summarise(rec) {
+  if (rec.handshake) {
+    return { source: rec.handshake, title: 'URL check answered', facts: [`${rec.handshake} checked this URL before sending to it, and it was answered automatically`], tone: 'success' };
+  }
   const j = json(rec);
   const provider = detectProvider(rec);
   let source = provider?.name || null;

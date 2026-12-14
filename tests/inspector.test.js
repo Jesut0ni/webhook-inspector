@@ -210,6 +210,48 @@ await test('bins expire after 24 hours', async () => {
   for (const k of [`bin:${id}`, `bin:${id}:reqs`, `bin:${id}:n`]) ok(Math.abs(ttl(k) - LIMITS.ttlSeconds) < 5, `${k} expires in ${ttl(k)}s`);
 });
 
+// ---------------------------------------------------------------- handshakes
+
+await test('Slack url_verification gets its challenge back, even when the URL answers 500', async () => {
+  const id = await makeBin();
+  await api(`?id=${id}`, { method: 'PATCH', body: '{"status":500}' });
+  const res = await send(`/api/hook?__bin=${id}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"token":"t","challenge":"3eZbrw1aBm2rZgRNFdxV2595E9CY3gmdALWMmHkvFXO7tYXAYM8P","type":"url_verification"}' });
+  eq([res.status, await res.json()], [200, { challenge: '3eZbrw1aBm2rZgRNFdxV2595E9CY3gmdALWMmHkvFXO7tYXAYM8P' }]);
+  const data = await (await api(`?id=${id}`)).json();
+  eq(data.requests[0].handshake, 'Slack', 'the check is still shown');
+  eq(summarise(data.requests[0]).title, 'URL check answered');
+});
+
+await test('Meta hub.challenge is echoed as plain text', async () => {
+  const id = await makeBin();
+  const res = await send(`/api/hook?__bin=${id}&hub.mode=subscribe&hub.challenge=1158201444&hub.verify_token=anything`);
+  eq([res.status, res.headers.get('content-type'), await res.text()], [200, 'text/plain; charset=utf-8', '1158201444']);
+});
+
+await test('Microsoft validationToken is echoed, decoded', async () => {
+  const id = await makeBin();
+  const res = await send(`/api/hook?__bin=${id}&validationToken=Validation%3A%20Testing%20client%20application%20reachability`, { method: 'POST' });
+  eq([res.status, await res.text()], [200, 'Validation: Testing client application reachability']);
+});
+
+await test('Dropbox challenge is echoed', async () => {
+  const id = await makeBin();
+  const res = await send(`/api/hook?__bin=${id}&challenge=abc123`);
+  eq([res.status, await res.text()], [200, 'abc123']);
+});
+
+await test('Asana X-Hook-Secret is echoed in a header', async () => {
+  const id = await makeBin();
+  const res = await send(`/api/hook?__bin=${id}`, { method: 'POST', headers: { 'x-hook-secret': 'b537207f20cbfa02357cf448134da559' } });
+  eq([res.status, res.headers.get('x-hook-secret')], [200, 'b537207f20cbfa02357cf448134da559']);
+});
+
+await test('ordinary messages that mention a challenge are not mistaken for handshakes', async () => {
+  const id = await makeBin();
+  const res = await send(`/api/hook?__bin=${id}`, { method: 'POST', body: '{"type":"event_callback","event":{"text":"url_verification challenge"}}' });
+  eq((await res.json()).received, 1);
+});
+
 // ---------------------------------------------------------------- signatures
 // Expected values were computed separately with Python's hmac module.
 

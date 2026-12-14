@@ -14,6 +14,7 @@ When something happens, like a payment going through, services such as Paystack,
 - **A plain summary of each message.** For example, "Paystack · Payment succeeded · ₦45,500 · ref_7Xk2". It reads Paystack, Flutterwave, Mono, Stripe, GitHub, Shopify and Slack messages, and converts kobo and cents into real amounts.
 - **Everything that was sent.** The body, formatted, plus headers, query and method, exactly as they arrived. Binary bodies are kept byte for byte.
 - **Signature checks.** Paste your webhook secret to check a message is genuine and was not changed. Works for Paystack, Flutterwave, Mono, Stripe, GitHub, Shopify, Slack and Standard Webhooks (Svix). The check runs in your browser: the secret is never sent anywhere or saved.
+- **URL checks answered for you.** Some services check a URL before they will send to it. Webhook Inspector answers Slack, Meta (WhatsApp, Facebook, Instagram), Microsoft (Teams, Outlook), Dropbox and Asana automatically, so the URL is accepted. Zoom and X (Twitter) need an answer calculated with your app's secret, so they cannot be answered without storing that secret on the server, which this tool never does.
 - **Failure testing.** Make the URL answer 500, 404 or another error instead of 200, to see how the sender retries.
 - **Replay.** Copy any message as a curl command and send it to your own server.
 - **A sample webhook,** so you can see how it works without setting anything up.

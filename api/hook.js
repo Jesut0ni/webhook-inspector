@@ -1,6 +1,6 @@
 // Catches every request sent to /h/<bin>/<anything>, stores it, and answers the sender.
 import { pipeline, command } from '../lib/redis.js';
-import { LIMITS, ID_RE, keys, buildRecord, splitHookUrl } from '../lib/bins.js';
+import { LIMITS, ID_RE, keys, buildRecord, splitHookUrl, handshakeReply } from '../lib/bins.js';
 
 export const config = { runtime: 'edge' };
 
@@ -34,11 +34,25 @@ export default async function handler(request) {
   }
 
   const record = buildRecord({ seq, method: request.method, path, query, headers: request.headers, bytes });
+  const handshake = handshakeReply({
+    method: record.method,
+    headers: request.headers,
+    query,
+    bodyText: record.encoding === 'utf8' ? record.body : '',
+  });
+  if (handshake) record.handshake = handshake.name;
   await pipeline([
     ['LPUSH', k.list, JSON.stringify(record)],
     ['LTRIM', k.list, 0, LIMITS.keepRequests - 1],
     ['EXPIREAT', k.list, expiresAt],
   ]);
+
+  if (handshake) {
+    return new Response(handshake.body, {
+      status: handshake.status,
+      headers: { 'content-type': handshake.contentType, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...handshake.headers },
+    });
+  }
 
   // Answer with the status the bin is set to, so you can test how the sender handles failures.
   return json(meta.status || 200, { ok: meta.status < 400, received: seq });
