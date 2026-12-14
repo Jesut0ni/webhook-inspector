@@ -56,11 +56,6 @@ npm test
 
 The tests run the real API functions against a small in-memory stand-in for Redis, and check every signature format against values computed separately with Python. They run on every push.
 
-## Part of a series
-
-- [JSON Diff](https://github.com/Jesut0ni/json-diff): compare two JSON documents by structure.
-- [API Response Explainer](https://github.com/Jesut0ni/api-response-explainer): paste an API response and find out what happened.
-
 ## License
 
 MIT
