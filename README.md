@@ -61,6 +61,10 @@ npm test
 
 The tests run the real API functions against a small in-memory stand-in for Redis, and check every signature format against values computed separately with Python. They run on every push.
 
+## Read more
+
+[You cannot fix a webhook you cannot see. I built Webhook Inspector to show you.](https://medium.com/@jesutoniomiye/you-cannot-fix-a-webhook-you-cannot-see-i-built-webhook-inspector-to-show-you-cb11471a6286), the story behind this tool on Medium.
+
 ## License
 
 MIT
